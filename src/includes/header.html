@@ -1,12 +1,14 @@
   <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- Existing site header, mirrored from smartdcc.co.uk (December 2026) and unchanged by the search work -->
   <header class="sticky">
-    <!-- Existing site header, unchanged by the search work. Shown only to place the search box. -->
     <nav class="nav-primary" aria-label="Utility">
       <div class="container site-bar">
         <a href="~/pages/home.html" aria-label="Smart DCC home"><span class="wf-placeholder logo">Smart DCC logo</span></a>
         <ul class="utility-list">
-          <li><a href="~/pages/page.html?id=customer-service-centre">Customer Service Centre</a></li>
-          <li><a href="~/pages/page.html?id=contact-us">Contact us</a></li>
+          <li><a href="#">Customer Engagement</a></li>
+          <!-- Consultations and Document Centre are the one search with a scope (R02, R13, R20) -->
+          <li><a href="~/pages/search.html?scope=consultations">Consultations</a></li>
+          <li><a href="~/pages/search.html?scope=documents">Document Centre</a></li>
         </ul>
       </div>
     </nav>
@@ -14,17 +16,119 @@
       <div class="container">
         <button type="button" class="btn btn-secondary btn-small menu-toggle" aria-expanded="false" aria-controls="primary-menu">Menu</button>
         <ul class="nav-list" id="primary-menu">
-          <li class="nav-item"><a class="nav-link" href="#">About DCC</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Our services</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Customer hub</a></li>
-          <!-- Document Centre and Consultations are the one search with a scope (R02, R13, R20) -->
-          <li class="nav-item"><a class="nav-link" href="~/pages/search.html?scope=documents">Document Centre</a></li>
-          <li class="nav-item"><a class="nav-link" href="~/pages/search.html?scope=consultations">Consultations</a></li>
-          <li class="nav-item"><a class="nav-link" href="~/pages/search.html?type=news&amp;sort=newest">News and events</a></li>
+          <li class="nav-item has-mega">
+            <a class="nav-link" href="#">About DCC &#9662;</a>
+            <div class="nav-flyout mega" role="region" aria-label="About DCC menu">
+              <div class="mega-head"><a class="mega-overview" href="~/pages/page.html?id=about-dcc">Learn more about About DCC &rarr;</a></div>
+              <div class="mega-grid cols-3">
+                <div class="mega-col">
+                  <h5><a href="~/pages/page.html?id=about-dcc">Who We Are</a></h5>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="~/pages/page.html?id=board">Company Leadership</a></h5>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="#">Governance &amp; Regulations</a></h5>
+                  <ul><li><a href="~/pages/page.html?id=charges">Charges</a></li><li><a href="#">Governance, Reports &amp; Policies</a></li><li><a href="~/pages/page.html?id=price-control">Price Control</a></li><li><a href="~/pages/page.html?id=our-licence">Smart Meter Communication Licence &amp; Regulation</a></li></ul>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="#">Partners &amp; Suppliers</a></h5>
+                  <ul><li><a href="~/pages/page.html?id=working-with-us">Work with the DCC</a></li></ul>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="#">Business &amp; Development Plan</a></h5>
+                  <ul><li><a href="#">Responsible Business Framework</a></li><li><a href="#">Help shape DCC&rsquo;s second business plan</a></li></ul>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="#">Licence Renewal: business transfer to DCC 2 Ltd</a></h5>
+                  <ul><li><a href="#">Residual DCC1</a></li></ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item has-mega">
+            <a class="nav-link" href="#">Our Smart Network &#9662;</a>
+            <div class="nav-flyout mega" role="region" aria-label="Our Smart Network menu">
+              <div class="mega-head"><a class="mega-overview" href="#">Learn more about Our Smart Network &rarr;</a></div>
+              <div class="mega-grid cols-3">
+                <div class="mega-col">
+                  <h5><a href="~/pages/page.html?id=smart-meter-statistics">Smart Meter Statistics</a></h5>
+                  <ul><li><a href="#">Network Performance</a></li><li><a href="#">Major incident management</a></li></ul>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="#">Our Products</a></h5>
+                  <ul><li><a href="~/pages/page.html?id=dual-band-communications-hub">Dual Band Communications Hub</a></li><li><a href="~/pages/page.html?id=communications-hub">Communications Hub</a></li><li><a href="#">DCC Boxed</a></li><li><a href="#">GFI Testing Tool</a></li><li><a href="#">Parse and Correlate</a></li></ul>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="~/pages/page.html?id=customer-service-centre">Customer Service Centre</a></h5>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="#">What We&rsquo;re Working On</a></h5>
+                  <ul><li><a href="~/pages/page.html?id=data-services">Data Service Provider (DSP) programme</a></li><li><a href="~/pages/page.html?id=mhhs">Market-Wide Half-Hourly Settlement</a></li><li><a href="~/pages/page.html?id=smets1-services">Upgrading Britain&rsquo;s first-generation smart meters</a></li></ul>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="#">Our Services</a></h5>
+                  <ul><li><a href="~/pages/page.html?id=central-switching-service">Central Switching Service (CSS)</a></li><li><a href="~/pages/page.html?id=device-assurance">Devices and Technology Support</a></li><li><a href="#">Elective Communications Services</a></li><li><a href="~/pages/page.html?id=enduring-change-of-supplier">Enduring Change of Supplier (ECoS)</a></li><li><a href="#">Technical Operations Centre</a></li><li><a href="#">Test Assurance</a></li><li><a href="~/pages/page.html?id=testing-services">Testing Services</a></li></ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item has-mega">
+            <a class="nav-link" href="#">Enabling Innovation &#9662;</a>
+            <div class="nav-flyout mega" role="region" aria-label="Enabling Innovation menu">
+              <div class="mega-head"><a class="mega-overview" href="~/pages/page.html?id=innovation">Learn more about Enabling Innovation &rarr;</a></div>
+              <div class="mega-grid cols-3">
+                <div class="mega-col">
+                  <h5><a href="#">Government-funded innovation projects</a></h5>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="#">Using smart meter system data for public good</a></h5>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="#">Smart Meter Enabled Environmental Sensing</a></h5>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="#">DCC Boxed</a></h5>
+                  <ul><li><a href="#">DCC Boxed Owners Club</a></li></ul>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="#">Elective Communications Services</a></h5>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item has-mega">
+            <a class="nav-link" href="#">Information hub &#9662;</a>
+            <div class="nav-flyout mega" role="region" aria-label="Information hub menu">
+              <div class="mega-head"><a class="mega-overview" href="#">Learn more about Information hub &rarr;</a></div>
+              <div class="mega-grid cols-3">
+                <div class="mega-col">
+                  <h5><a href="~/pages/search.html?type=news&amp;sort=newest">News &amp; Insights</a></h5>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="#">Smart Meters Explained</a></h5>
+                  <ul><li><a href="#">How do you know if you have a smart meter?</a></li><li><a href="#">How do smart meters send readings?</a></li></ul>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="~/pages/search.html?type=events&amp;sort=newest">Events &amp; Webinars</a></h5>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="~/pages/search.html?scope=documents">Document Centre</a></h5>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="~/pages/search.html?scope=consultations">Consultations</a></h5>
+                </div>
+                <div class="mega-col">
+                  <h5><a href="~/pages/page.html?id=contact-us">Contact us</a></h5>
+                </div>
+              </div>
+            </div>
+          </li>
           <li class="nav-item"><a class="nav-link" href="~/pages/page.html?id=careers">Careers</a></li>
         </ul>
         <div class="header-actions">
           <button type="button" class="btn btn-small" data-modal-open="search-overlay">Search</button>
+          <a class="btn btn-secondary btn-small" href="~/pages/page.html?id=working-with-us">Partner with DCC</a>
         </div>
       </div>
     </nav>

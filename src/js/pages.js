@@ -3,7 +3,7 @@
 
    Pages, consultations and news exist today and are NOT changed by this
    work. In the prototype they are placeholders, so search has somewhere to
-   land. The configuration view renders SD_DATA.CONFIG live (R28).
+   land. The configuration view renders SD_DATA.CONFIG live.
    ========================================================================== */
 
 (function () {

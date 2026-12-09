@@ -1,9 +1,9 @@
 /* ==========================================================================
    search-page.js — the unified results page, the Document Centre, the
-   Consultations listing and the contracts search (R01–R26, R30, R31).
+   Consultations listing and the contracts search.
    Runs only where #search-app exists.
 
-   All state lives in the URL (R21): every control below changes the state,
+   All state lives in the URL: every control below changes the state,
    pushes it to the address bar and re-renders from it, so Back, Forward,
    bookmarks and pasted links all land on exactly the same view.
    ========================================================================== */
@@ -82,7 +82,7 @@
   }
 
   /* The Document Centre, Consultations and contracts are this page with a
-     scope applied, so the heading follows the scope (R02, R13). */
+     scope applied, so the heading follows the scope. */
   function renderHeading() {
     var h = HEADINGS[state.scope] || HEADINGS[''];
     $('sr-title').textContent = h[0];
@@ -119,7 +119,7 @@
         '<button type="button" class="btn-link" data-action="widen">Search the whole site</button></div>');
     }
     /* Contracts still appear, but below everything else, with a route to
-       search them on their own (R04, R23). */
+       search them on their own. */
     if (state.q && state.scope !== 'contracts' && r.contractCount && !r.intent && !r.ref) {
       out.push('<div class="banner banner-muted"><!-- Contracts ranked lower (R04) -->' + plural(r.contractCount, 'service provider contract') +
         ' also match and are listed after other results. <button type="button" class="btn-link" data-action="contracts">Search contracts only</button></div>');
@@ -139,7 +139,7 @@
   }
 
   /* Consultations keep their status tabs, now with counts and combinable
-     with programme and year (R20). */
+     with programme and year. */
   function renderStatus(r) {
     var host = $('sr-status');
     if (state.type !== 'consultations') { host.hidden = true; host.innerHTML = ''; return; }
@@ -201,7 +201,7 @@
   }
 
   /* Today's Document Centre categories, kept as routes into the new
-     filters so nobody loses a familiar way in (R14). */
+     filters so nobody loses a familiar way in. */
   function renderRoutes() {
     var host = $('sr-routes');
     var show = state.scope === 'documents' && !state.q && !hasFilters(state);
@@ -218,7 +218,7 @@
       }).join('') + '</ul><p class="wf-note wf-note-compact" data-note="C"><span class="wf-note-label">Old categories, new filters</span>Each of today&rsquo;s 13 categories opens the matching combination of the new filters, using the mapping in the review. General has no clean mapping and opens everything until it has been reviewed.</p></details>';
   }
 
-  /* --- Facets (R14, R30, R31) --------------------------------------------- */
+  /* --- Facets --------------------------------------------- */
   function facetGroup(key, values, inDrop) {
     var selected = state.filters[key] || [];
     var visible = values.filter(function (v) { return v.count > 0 || selected.indexOf(v.value) >= 0; });
@@ -276,7 +276,7 @@
     }
   }
 
-  /* --- Results (R15, R16, R19, R22) --------------------------------------- */
+  /* --- Results --------------------------------------- */
   function resultHtml(h, concepts, promoted) {
     var doc = h.doc || h;
     var snip = SD.snippet(doc, concepts);
@@ -332,7 +332,7 @@
     nav.innerHTML = p;
   }
 
-  /* A useful empty-results page (R08). */
+  /* A useful empty-results page. */
   function zeroHtml(r) {
     var tips = [];
     if (state.type && r.total && !state.scope) {
@@ -360,7 +360,7 @@
       tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>';
   }
 
-  /* --- Browse view before anything is typed (R26) ------------------------- */
+  /* --- Browse view before anything is typed ------------------------- */
   function renderBrowse(r) {
     var html = '<h2 class="section-title">Browse everything</h2><div class="browse-grid">';
     C.categories.forEach(function (c) {
