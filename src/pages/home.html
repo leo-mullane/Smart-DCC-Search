@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Smart DCC search prototype</title>
+  <link rel="home" id="wf-root" href="~/index.html">
+  <link rel="stylesheet" href="~/css/base.css">
+  <link rel="stylesheet" href="~/css/components.css">
+  <link rel="stylesheet" href="~/css/theme.css">
+</head>
+<body>
+  <!-- @@include header.html -->
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <h1 class="visually-hidden">Smart DCC home</h1>
+      <div class="wf-placeholder ratio-21-9">Existing home page banner &mdash; unchanged</div>
+
+      <!-- Search on the home page: the same engine and suggestions as the header (R01, R18) -->
+      <section class="home-search search-hero" aria-labelledby="home-search-title">
+        <h2 id="home-search-title">What are you looking for?</h2>
+        <form action="~/pages/search.html" method="get" role="search">
+          <div class="search-row">
+            <div class="ta-wrap">
+              <label class="visually-hidden" for="home-q">Search smartdcc.co.uk</label>
+              <input type="search" id="home-q" name="q" data-typeahead placeholder="Try ‘comms hub’, ‘charging statement’ or ‘DCCT0373’" autocomplete="off">
+            </div>
+            <button class="btn" type="submit">Search</button>
+          </div>
+        </form>
+        <p class="search-hero-links"><a href="~/pages/search.html?scope=documents">Document Centre</a> <a href="~/pages/search.html?scope=consultations">Consultations</a> <a href="~/pages/search.html?scope=consultations&amp;status=Open">Open consultations</a></p>
+      </section>
+      <p class="wf-note query" data-note="1"><span class="wf-note-label">Question</span>A search box on the home page is optional. It is here to show that every box uses the same search. Smart DCC may prefer the header search alone.</p>
+
+      <div class="wf-placeholder unchanged">Existing home page content &mdash; unchanged by the search work</div>
+    </div>
+  </main>
+
+  <!-- @@include footer.html -->
+</body>
+</html>

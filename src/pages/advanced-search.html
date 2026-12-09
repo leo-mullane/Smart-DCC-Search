@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced search — Smart DCC search prototype</title>
+  <link rel="home" id="wf-root" href="~/index.html">
+  <link rel="stylesheet" href="~/css/base.css">
+  <link rel="stylesheet" href="~/css/components.css">
+  <link rel="stylesheet" href="~/css/theme.css">
+</head>
+<body>
+  <!-- @@include header.html -->
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul class="breadcrumb-list">
+          <li class="breadcrumb-item"><a href="~/pages/home.html">Home</a></li>
+          <li class="breadcrumb-item"><a href="~/pages/search.html">Search</a></li>
+          <li class="breadcrumb-item" aria-current="page">Advanced search</li>
+        </ul>
+      </nav>
+
+      <h1>Advanced search</h1>
+      <p class="page-intro">Build a precise search from conditions, without any query syntax.</p>
+
+      <div class="sr-notes">
+        <p class="wf-note" data-note="1"><span class="wf-note-label">Who it is for</span>Regular users of the Document Centre answering questions like &ldquo;which charging documents were published as PDFs in 2026?&rdquo; or &ldquo;which communications hub consultations are open or coming up?&rdquo; (R27).</p>
+        <p class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Different fields combine with AND; the same field twice combines with OR. The count and the plain-English readout update as you build. &lsquo;Run this search&rsquo; opens the ordinary results page at a link you can share.</p>
+        <p class="wf-note" data-note="3"><span class="wf-note-label">Starts fresh</span>Opens on the search you came from (&lsquo;Refine in advanced search&rsquo; on the results page), or empty from anywhere else.</p>
+      </div>
+
+      <!-- Query builder (R27) -->
+      <div id="builder-app">
+        <form autocomplete="off" onsubmit="return false">
+          <div class="field" style="max-width:20rem">
+            <label for="qb-type">Find</label>
+            <select id="qb-type"></select>
+          </div>
+          <div id="qb-rows"></div>
+          <p><button type="button" class="btn btn-secondary btn-small" id="qb-add">+ Add a condition</button></p>
+          <p><label class="check"><input type="checkbox" id="qb-archived"> Include archived documents</label></p>
+        </form>
+
+        <div class="qb-readout" aria-live="polite" id="qb-readout"></div>
+
+        <div class="layout-main-aside">
+          <div>
+            <h2 class="section-title"><span id="qb-count" class="qb-count">0</span> <span id="qb-count-label">matches</span></h2>
+            <ul id="qb-preview" class="qb-preview"></ul>
+            <p style="margin-top:1rem"><a class="btn" id="qb-run" href="~/pages/search.html">Run this search</a></p>
+          </div>
+          <aside class="aside-box">
+            <h2>Examples</h2>
+            <ul>
+              <li><button type="button" class="btn-link" data-example="charging-2026">Charging documents from 2026, as PDFs</button></li>
+              <li><button type="button" class="btn-link" data-example="open-consultations">Open or upcoming communications hub consultations</button></li>
+              <li><button type="button" class="btn-link" data-example="manufacturers">Guidance and specifications for device manufacturers</button></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- @@include footer.html -->
+</body>
+</html>

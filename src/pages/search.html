@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search — Smart DCC search prototype</title>
+  <link rel="home" id="wf-root" href="~/index.html">
+  <link rel="stylesheet" href="~/css/base.css">
+  <link rel="stylesheet" href="~/css/components.css">
+  <link rel="stylesheet" href="~/css/theme.css">
+</head>
+<body>
+  <!-- @@include header.html -->
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul class="breadcrumb-list">
+          <li class="breadcrumb-item"><a href="~/pages/home.html">Home</a></li>
+          <li class="breadcrumb-item" aria-current="page" id="sr-crumb">Search</li>
+        </ul>
+      </nav>
+
+      <h1 id="sr-title">Search</h1>
+      <p class="page-intro" id="sr-intro"></p>
+
+      <div class="sr-notes">
+        <p class="wf-note" data-note="1"><span class="wf-note-label">One search</span>The header search, the Document Centre, Consultations and the contracts search are all this page. Each section is the same search with a scope applied, shown as a chip that widens to the whole site in one click (R01, R02, R13).</p>
+        <p class="wf-note" data-note="2"><span class="wf-note-label">Ranking</span>Key service and information pages rank first, then other pages, consultations, news and documents. Redacted contracts rank last unless the search is plainly for a contract: a reference, a supplier name or a word such as &lsquo;contract&rsquo; (R03, R04). <a href="~/pages/search-configuration.html">See the weights</a>.</p>
+        <p class="wf-note" data-note="3"><span class="wf-note-label">Language</span>Abbreviations and full forms find each other (&lsquo;comms hub&rsquo;, &lsquo;IHD&rsquo;, &lsquo;DSP&rsquo;), small typos are corrected, and &lsquo;smets&rsquo; finds SMETS1 and SMETS2. The page always says what it did (R06, R07, R09).</p>
+        <p class="wf-note" data-note="4"><span class="wf-note-label">Shareable</span>The search, tab, filters, sort, page and archive setting are all in the address bar. Copy it, bookmark it or send it, and it opens this exact view (R21).</p>
+        <p class="wf-note" data-note="5"><span class="wf-note-label">Filters</span>Filters combine, and every count updates as you choose. A filter left with one option disappears. Switch between a sidebar and a bar above the results; on a phone they fold into a &lsquo;Filter results&rsquo; panel (R14, R30, R31).</p>
+        <p class="wf-note query" data-note="6"><span class="wf-note-label">Question</span>Audience, and some Topic values, would need new tagging. They are shown working so Smart DCC can judge whether they are worth it. Year, Format and Regulatory year come from information the site already holds.</p>
+      </div>
+
+      <!-- Unified search (R01–R26) -->
+      <div id="search-app">
+        <!-- The search box sits with the results it controls, not in the page banner (R13) -->
+        <div class="search-hero">
+          <form id="sr-form" action="~/pages/search.html" method="get" role="search">
+            <div class="search-row">
+              <div class="ta-wrap">
+                <label class="visually-hidden" for="sr-q" id="sr-q-label">Search smartdcc.co.uk</label>
+                <input type="search" id="sr-q" name="q" data-typeahead placeholder="Search pages, documents, consultations and news" autocomplete="off">
+              </div>
+              <button class="btn" type="submit">Search</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Correction, synonym, reference, scope and contract messages (R04, R06, R07, R10, R13) -->
+        <div id="sr-banners"></div>
+
+        <!-- Type tabs: counts for every type stay visible while filtered (R24) -->
+        <div id="sr-tabs" class="cat-tabs" role="group" aria-label="Result types"></div>
+
+        <!-- Consultation status, with counts (R20) -->
+        <div id="sr-status" class="sr-status" hidden></div>
+
+        <!-- Today's Document Centre categories as routes into the new filters (R14) -->
+        <div id="sr-routes" hidden></div>
+
+        <!-- Applied filters as removable chips (R14) -->
+        <div id="sr-chips" class="chips" aria-label="Applied filters"></div>
+
+        <!-- Count, sort, archive, layout and share (R17, R21, R25, R30) -->
+        <div class="sr-toolbar">
+          <p id="sr-count" class="sr-count" aria-live="polite" tabindex="-1"></p>
+          <div>
+            <label for="sr-sort">Sort</label>
+            <select id="sr-sort">
+              <option value="relevance">Relevance</option>
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="az">Title A&ndash;Z</option>
+              <option value="za">Title Z&ndash;A</option>
+            </select>
+          </div>
+          <label class="check" id="sr-archived-wrap"><input type="checkbox" id="sr-archived"> Include archived documents</label>
+          <div id="sr-layout" class="layout-switch" role="group" aria-label="Filter layout">
+            <button type="button" class="btn btn-secondary btn-small" data-layout="sidebar" aria-pressed="true">Filters at side</button>
+            <button type="button" class="btn btn-secondary btn-small" data-layout="topbar" aria-pressed="false">Filters on top</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-small" id="sr-copy">Copy link to this search</button>
+          <a class="btn-link" id="sr-advanced" href="~/pages/advanced-search.html">Refine in advanced search</a>
+        </div>
+        <p id="sr-copied" class="wf-meta" aria-live="polite"></p>
+
+        <div id="sr-body" class="sr-body">
+          <!-- Filters with live counts (R14) -->
+          <aside id="sr-facets" class="sr-facets" aria-label="Refine results"></aside>
+          <div>
+            <div id="sr-facetbar" class="facet-bar" hidden></div>
+            <!-- Results: type, date, format and size, matched text highlighted (R15, R16, R19, R22) -->
+            <div id="sr-results"></div>
+            <nav id="sr-pages" aria-label="Results pages"></nav>
+          </div>
+        </div>
+
+        <!-- Browse view before anything is typed (R26) -->
+        <div id="sr-browse" hidden></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- @@include footer.html -->
+</body>
+</html>

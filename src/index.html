@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart DCC: site search prototype</title>
+  <link rel="home" id="wf-root" href="~/index.html">
+  <link rel="stylesheet" href="~/css/base.css">
+  <link rel="stylesheet" href="~/css/components.css">
+  <link rel="stylesheet" href="~/css/theme.css">
+</head>
+<body>
+  <main id="main">
+    <div class="container">
+      <div class="hub-brand">
+        <img src="~/assets/clerkswell-logo.png" alt="ClerksWell">
+      </div>
+
+      <h1>Smart DCC: site search prototype</h1>
+      <p class="page-intro">A lo-fi, clickable model of how search on smartdcc.co.uk would work once it has been rebuilt, following the recommendations in our search review. It shows structure and behaviour only. It is greyscale on purpose, so that the conversation stays on how search works rather than how it looks.</p>
+
+      <div class="wf-hub-meta">
+        <span>Version 0.1</span>
+        <span>December 2026</span>
+        <span>Status: first draft</span>
+      </div>
+
+      <p class="wf-note" data-note="1"><span class="wf-note-label">About the content</span>The topics, document types, audiences, statuses and today&rsquo;s Document Centre categories are the ones in the review. The pages, documents, consultations, news, events and suppliers are illustrative: about 170 items with the shape and proportions of the real site, including around 60% redacted contracts among the documents. They are not the real catalogue, and the counts are the prototype&rsquo;s own.</p>
+      <p class="wf-note" data-note="2"><span class="wf-note-label">Scope</span>Everything here is search: the header search, the results page, the Document Centre, Consultations and a contracts search. Page templates and the site&rsquo;s navigation are not changed; pages appear only as grey placeholders for search to land on. AI-generated answers and reading text from scanned images (OCR) are outside this project.</p>
+      <p class="wf-note" data-note="3"><span class="wf-note-label">Notes on and off</span>Numbered notes like this one explain behaviour and ask questions. Use the Use the &lsquo;Notes&rsquo; button at the bottom of any page to show or hide them.lsquo;Show annotationsUse the &lsquo;Notes&rsquo; button at the bottom of any page to show or hide them.rsquo; button on any page to show or hide them.</p>
+
+      <h2 class="section-title">Where to look</h2>
+      <ul class="wf-hub-list">
+        <li><a href="~/pages/home.html">Home page and header search</a> <span class="wf-req">R01, R02, R18</span><p>Start here. The Search button in the header opens one box over everything, with suggestions as you type.</p></li>
+        <li><a href="~/pages/search.html">Site search</a> <span class="wf-req">R01&ndash;R26</span><p>The results page. With nothing typed, it becomes a browsable view of everything, by type.</p></li>
+        <li><a href="~/pages/search.html?scope=documents">Document Centre</a> <span class="wf-req">R13&ndash;R19</span><p>The same search limited to documents, with the search box beside the results, combinable filters, and today&rsquo;s 13 categories kept as routes in.</p></li>
+        <li><a href="~/pages/search.html?scope=consultations">Consultations</a> <span class="wf-req">R20</span><p>Status tabs with counts, plus programme (topic) and year filters.</p></li>
+        <li><a href="~/pages/search.html?scope=contracts">Service provider contracts</a> <span class="wf-req">R23</span><p>A search of contracts only, for anyone looking for procurement information.</p></li>
+        <li><a href="~/pages/advanced-search.html">Advanced search</a> <span class="wf-req">R27</span><p>Build a precise search from conditions, with a live count and a plain-English readout.</p></li>
+        <li><a href="~/pages/search-configuration.html">How search is configured</a> <span class="wf-req">R28</span><p>About the prototype rather than part of the site: ranking, synonyms, references, filters, promoted results and title clean-up, read live from its configuration.</p></li>
+      </ul>
+
+      <h2 class="section-title" style="margin-top:2.5rem">Try these</h2>
+      <p>Each of these searches comes from the review. The right-hand column says what happens on the live site today and what to look for here.</p>
+      <table class="wf-hub-table">
+        <thead><tr><th>Search</th><th>Today</th><th>In the prototype</th></tr></thead>
+        <tbody>
+          <tr><td><a href="~/pages/search.html?q=comms%20hub">comms hub</a></td><td>A third of the results &lsquo;communications hub&rsquo; finds</td><td>Same results for either, with a note saying a synonym was used</td></tr>
+          <tr><td><a href="~/pages/search.html?q=IHD">IHD</a></td><td>Supply and audit contracts first</td><td>In-home display guidance and news first; contracts last, with a route to search contracts only</td></tr>
+          <tr><td><a href="~/pages/search.html?q=smets">smets</a></td><td>Misses everything that says SMETS1 or SMETS2</td><td>Finds both</td></tr>
+          <tr><td><a href="~/pages/search.html?q=comunications%20hub">comunications hub</a></td><td>0 results</td><td>Corrected, with a link to search for the original spelling</td></tr>
+          <tr><td><a href="~/pages/search.html?q=chargng%20statement">chargng statement</a></td><td>0 results</td><td>Corrected, with the current charging statement promoted to the top</td></tr>
+          <tr><td><a href="~/pages/search.html?q=price%20control">price control</a></td><td>A governance review contract first</td><td>The Price control page first</td></tr>
+          <tr><td><a href="~/pages/search.html?q=service%20desk">service desk</a></td><td>All five top results are contracts</td><td>The Customer Service Centre page first</td></tr>
+          <tr><td><a href="~/pages/search.html?q=jobs">jobs</a></td><td>Careers page fourth, behind two copies of one article</td><td>Careers promoted first; the duplicate article shown once</td></tr>
+          <tr><td><a href="~/pages/search.html?q=DCCT0373">DCCT0373</a></td><td>Works</td><td>Still works, labelled as an exact reference. Try <a href="~/pages/search.html?q=0373">0373</a> on its own too</td></tr>
+          <tr><td><a href="~/pages/search.html?q=RY2627">RY2627</a></td><td>Works</td><td>Still works, and Regulatory year is also a filter in the Document Centre</td></tr>
+          <tr><td><a href="~/pages/search.html?scope=documents&amp;q=zigbee%20channel">zigbee channel</a></td><td>Not known whether document text is searched</td><td>Found on page 14 of a datasheet, with a link that opens the PDF at that page</td></tr>
+          <tr><td><a href="~/pages/search.html?q=tidewell">tidewell</a></td><td>&ndash;</td><td>A supplier name: contracts rank normally, because the search is plainly for one</td></tr>
+          <tr><td><a href="~/pages/search.html?q=xqzvw">xqzvw</a></td><td>A bare &lsquo;0 Results&rsquo;</td><td>The empty-results page, with routes onward</td></tr>
+        </tbody>
+      </table>
+      <p class="wf-note" data-note="4"><span class="wf-note-label">Suggestions as you type</span>In any search box, try typing &lsquo;comms&rsquo;, &lsquo;ihd&rsquo;, &lsquo;charg&rsquo; or &lsquo;dcct03&rsquo;. Topics and key pages come before individual documents, and abbreviations are understood.</p>
+
+      <h2 class="section-title" style="margin-top:2.5rem">The review&rsquo;s recommendations, and where to try them</h2>
+      <p>Every recommendation in the review is built and working here.</p>
+      <table class="wf-hub-table">
+        <thead><tr><th>Recommendation</th><th>Try it</th><th>Ref</th></tr></thead>
+        <tbody>
+          <tr><th colspan="3">Priority one: understanding the question</th></tr>
+          <tr><td>Synonyms and abbreviations, with a note when one is used</td><td><a href="~/pages/search.html?q=DSP">DSP</a>, <a href="~/pages/search.html?scope=documents&amp;q=CSS">CSS in documents</a></td><td>R06</td></tr>
+          <tr><td>Spelling correction from the site&rsquo;s own vocabulary</td><td><a href="~/pages/search.html?q=smrt%20metr">smrt metr</a></td><td>R07</td></tr>
+          <tr><td>A useful empty-results page</td><td><a href="~/pages/search.html?scope=consultations&amp;q=xqzvw">Nothing found in Consultations</a></td><td>R08</td></tr>
+          <tr><td>Partial-word matching, with short abbreviations matched whole</td><td><a href="~/pages/search.html?q=smets">smets</a>, <a href="~/pages/search.html?q=CH">CH</a></td><td>R09</td></tr>
+          <tr><th colspan="3">Priority one: ranking</th></tr>
+          <tr><td>Rank by type of content, with contracts weighted down</td><td><a href="~/pages/search.html?q=prepayment">prepayment</a></td><td>R03, R04</td></tr>
+          <tr><td>Extra weight for title matches, more for exact titles</td><td><a href="~/pages/search.html?q=charges">charges</a></td><td>R05</td></tr>
+          <tr><td>Promoted results for common searches</td><td><a href="~/pages/search.html?q=DUIS">DUIS</a>, <a href="~/pages/search.html?q=outage%20plan">outage plan</a></td><td>R11</td></tr>
+          <tr><td>Exact duplicates collapsed</td><td><a href="~/pages/search.html?scope=consultations&amp;q=SMETS1">SMETS1 consultations</a></td><td>R12</td></tr>
+          <tr><th colspan="3">Priority one: the Document Centre</th></tr>
+          <tr><td>Search box beside the results, with a scope you can remove</td><td><a href="~/pages/search.html?scope=documents&amp;q=communications%20hub">Document Centre: communications hub</a></td><td>R13</td></tr>
+          <tr><td>Combinable filters with live counts, including format and year</td><td><a href="~/pages/search.html?scope=documents&amp;topic=Charging%20and%20price%20control&amp;format=PDF">Charging PDFs</a></td><td>R14</td></tr>
+          <tr><td>Format and size on every document</td><td><a href="~/pages/search.html?scope=documents&amp;q=DUIS">DUIS documents</a></td><td>R15</td></tr>
+          <tr><td>Display titles without file clutter</td><td><a href="~/pages/search.html?scope=documents&amp;q=dual%20band%20datasheet">dual band datasheet</a></td><td>R16</td></tr>
+          <tr><th colspan="3">Priority two</th></tr>
+          <tr><td>Suggestions while typing</td><td><a href="~/pages/home.html">Home page box</a></td><td>R18</td></tr>
+          <tr><td>Full-text document search, opening at the matching page</td><td><a href="~/pages/search.html?q=emergency%20credit">emergency credit</a></td><td>R19</td></tr>
+          <tr><td>Consultation filters: programme and year, beside status</td><td><a href="~/pages/search.html?scope=consultations&amp;topic=Communications%20hubs%20and%20networks">CH&amp;N consultations</a></td><td>R20</td></tr>
+          <tr><td>All search state in the page address</td><td>Any results page: filter, then use Back</td><td>R21</td></tr>
+          <tr><td>Clearer results: type, date and a highlighted snippet</td><td><a href="~/pages/search.html?q=half%20hourly%20settlement">half hourly settlement</a></td><td>R22</td></tr>
+          <tr><td>A separate contracts search</td><td><a href="~/pages/search.html?scope=contracts&amp;q=communications%20hub">Contracts: communications hub</a></td><td>R23</td></tr>
+        </tbody>
+      </table>
+      <p>Also built, from ClerksWell&rsquo;s standard search capabilities: archived documents hidden unless asked for (R17), type tabs whose counts stay visible (R24), sorting (R25), a browse view before anything is typed (R26), advanced search (R27), search behaviour held as configuration (R28), keyboard and screen-reader support (R29), and a choice of filter layout (R30, R31).</p>
+
+      <p class="wf-meta" style="margin-top:2rem">Prepared by ClerksWell. Wireframe: structure and behaviour only, not a design.</p>
+    </div>
+  </main>
+  <script src="~/js/data.js"></script>
+  <script src="~/js/engine.js"></script>
+  <script src="~/js/wireframe.js"></script>
+</body>
+</html>
