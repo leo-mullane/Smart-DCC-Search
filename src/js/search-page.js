@@ -76,6 +76,7 @@
       renderBrowse(r);
     } else {
       renderFacets(r);
+      renderRelated(r);
       renderResults(r);
     }
     if (focusId && $(focusId)) $(focusId).focus({ preventScroll: true });
@@ -297,6 +298,29 @@
       (doc.file && doc.file.replace(/\.[a-z]+$/i, '') !== doc.title ? '<p class="result-file wf-meta">File name: ' + esc(doc.file) + '</p>' : '') +
       (doc.dupCount ? '<p class="result-file wf-meta">Published at ' + (doc.dupCount + 1) + ' addresses; shown once.</p>' : '') +
       '</article>';
+  }
+
+  /* Explore this subject (R32): topics the top results share, each a route
+     to everything on that topic across the site. Built from the topic
+     tagging, not from AI, and hidden once a topic filter is applied. */
+  function renderRelated(r) {
+    var host = $('sr-related');
+    var picked = state.filters.topic || [];
+    if (!state.q || picked.length || state.scope === 'contracts') { host.hidden = true; host.innerHTML = ''; return; }
+    var weight = {};
+    r.results.filter(function (h) { return !h.doc.contract; }).slice(0, 10).forEach(function (h, i) {
+      ((h.doc.facets && h.doc.facets.topic) || []).forEach(function (t) { weight[t] = (weight[t] || 0) + (10 - i); });
+    });
+    var topics = Object.keys(weight).sort(function (a, b) { return weight[b] - weight[a]; }).slice(0, 3);
+    if (!topics.length) { host.hidden = true; host.innerHTML = ''; return; }
+    var items = topics.map(function (t) {
+      var all = SD.search(Object.assign({}, state, { q: '', type: '', scope: '', raw: false, page: 1, filters: { topic: [t] } }));
+      var consult = all.tabCounts && all.tabCounts.consultations;
+      return '<li><a href="' + SD.pageUrl('search.html', { topic: t }) + '">' + esc(t) + '</a> <span class="wf-meta">(' + plural(all.total, 'item') + ')</span>' +
+        (consult ? ' &middot; <a class="btn-link" href="' + SD.pageUrl('search.html', { scope: 'consultations', topic: t }) + '">' + plural(consult, 'consultation') + '</a>' : '') + '</li>';
+    });
+    host.innerHTML = '<h2 class="sr-related-title">Explore this subject</h2><ul class="sr-related-list">' + items.join('') + '</ul>';
+    host.hidden = false;
   }
 
   function renderResults(r) {

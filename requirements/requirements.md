@@ -39,6 +39,7 @@ Every requirement is tagged in the code, so `grep -rn "R14" src/` shows where it
 | R21 | All search state in the page address; copy link | P2 |
 | R22 | Clearer results: type label, date, highlighted snippet | P2 |
 | R23 | Separate contracts search | P2 |
+| R32 | Explore this subject: topics shared by the top results, each opening everything on that topic, with consultations one click away | P2 (added to match the project rationale's aim of discovering related content) |
 
 ## Global and technical
 | ID | Requirement |

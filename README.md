@@ -20,7 +20,7 @@ src/                              ← edit here
   index.html                      the contents hub
   includes/header.html, footer.html
   pages/  css/  js/  assets/
-requirements/requirements.md      R01–R31, traced to the review
+requirements/requirements.md      R01–R32, traced to the review
 build-includes.js                 builds src/ into the root, resolving includes
 validate.js                       tag balance, handlers, internal links
 ```

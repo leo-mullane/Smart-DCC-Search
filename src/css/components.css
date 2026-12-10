@@ -471,3 +471,8 @@ body:not(.wf-notes-shown) .wf-tbc { display: none; }
 .layout-switch { display: inline-flex; gap: 0.25rem; }
 .layout-switch button[aria-pressed="true"] { background: var(--wf-text); color: #fff; border-color: var(--wf-text); }
 .wf-hub-table td a { white-space: nowrap; }
+
+/* Explore this subject (R32) */
+.sr-related { border: 1px dashed var(--wf-border-strong); border-radius: var(--wf-radius); padding: 0.75rem 1rem; margin-bottom: 1rem; }
+.sr-related-title { font-size: 0.9375rem; font-weight: 600; margin: 0 0 0.5rem; }
+.sr-related-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.9375rem; }

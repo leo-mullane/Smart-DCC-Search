@@ -30,7 +30,8 @@
         <p class="wf-note" data-note="3"><span class="wf-note-label">Language</span>Abbreviations and full forms find each other (&lsquo;comms hub&rsquo;, &lsquo;IHD&rsquo;, &lsquo;DSP&rsquo;), small typos are corrected, and &lsquo;smets&rsquo; finds SMETS1 and SMETS2. The page always says what it did.</p>
         <p class="wf-note" data-note="4"><span class="wf-note-label">Shareable</span>The search, tab, filters, sort, page and archive setting are all in the address bar. Copy it, bookmark it or send it, and it opens this exact view.</p>
         <p class="wf-note" data-note="5"><span class="wf-note-label">Filters</span>Filters combine, and every count updates as you choose. A filter left with one option disappears. Switch between a sidebar and a bar above the results; on a phone they fold into a &lsquo;Filter results&rsquo; panel.</p>
-        <p class="wf-note query" data-note="6"><span class="wf-note-label">Question</span>Audience, and some Topic values, would need new tagging. They are shown working so Smart DCC can judge whether they are worth it. Year, Format and Regulatory year come from information the site already holds.</p>
+        <p class="wf-note" data-note="6"><span class="wf-note-label">Explore</span>For someone researching a subject rather than looking for one document, &lsquo;Explore this subject&rsquo; lists the topics the top results share. Each opens everything on that topic, across pages, documents, consultations and news, with the consultations one click away.</p>
+        <p class="wf-note query" data-note="7"><span class="wf-note-label">Question</span>Audience, and some Topic values, would need new tagging. They are shown working so Smart DCC can judge whether they are worth it. Year, Format and Regulatory year come from information the site already holds.</p>
       </div>
 
       <!-- Unified search (R01–R26) -->
@@ -91,6 +92,8 @@
           <aside id="sr-facets" class="sr-facets" aria-label="Refine results"></aside>
           <div>
             <div id="sr-facetbar" class="facet-bar" hidden></div>
+            <!-- Explore this subject: topics shared by the top results (R32) -->
+            <nav id="sr-related" class="sr-related" aria-label="Explore this subject" hidden></nav>
             <!-- Results: type, date, format and size, matched text highlighted (R15, R16, R19, R22) -->
             <div id="sr-results"></div>
             <nav id="sr-pages" aria-label="Results pages"></nav>

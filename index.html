@@ -28,7 +28,7 @@
 
       <p class="wf-note" data-note="1"><span class="wf-note-label">About the content</span>The topics, document types, audiences, statuses and today&rsquo;s Document Centre categories are the ones in the review. The pages, documents, consultations, news, events and suppliers are illustrative: about 170 items with the shape and proportions of the real site, including around 60% redacted contracts among the documents. They are not the real catalogue, and the counts are the prototype&rsquo;s own.</p>
       <p class="wf-note" data-note="2"><span class="wf-note-label">Scope</span>Everything here is search: the header search, the results page, the Document Centre, Consultations and a contracts search. The header and footer copy today&rsquo;s smartdcc.co.uk navigation, because no navigation changes are proposed. Page templates are not changed either; pages appear only as grey placeholders for search to land on. AI-generated answers and reading text from scanned images (OCR) are outside this project.</p>
-      <p class="wf-note" data-note="3"><span class="wf-note-label">Notes on and off</span>Numbered notes like this one explain behaviour and ask questions. Use the Use the &lsquo;Notes&rsquo; button at the bottom of any page to show or hide them.lsquo;Show annotationsUse the &lsquo;Notes&rsquo; button at the bottom of any page to show or hide them.rsquo; button on any page to show or hide them.</p>
+      <p class="wf-note" data-note="3"><span class="wf-note-label">Notes on and off</span>Numbered notes like this one explain behaviour and ask questions. Use the &lsquo;Show annotations&rsquo; button on any page to show or hide them.</p>
 
       <h2 class="section-title">Where to look</h2>
       <ul class="wf-hub-list">
@@ -58,10 +58,28 @@
           <tr><td><a href="./pages/search.html?q=RY2627">RY2627</a></td><td>Works</td><td>Still works, and Regulatory year is also a filter in the Document Centre</td></tr>
           <tr><td><a href="./pages/search.html?scope=documents&amp;q=zigbee%20channel">zigbee channel</a></td><td>Not known whether document text is searched</td><td>Found on page 14 of a datasheet, with a link that opens the PDF at that page</td></tr>
           <tr><td><a href="./pages/search.html?q=tidewell">tidewell</a></td><td>&ndash;</td><td>A supplier name: contracts rank normally, because the search is plainly for one</td></tr>
+          <tr><td><a href="./pages/search.html?q=in%20home%20display">in home display</a></td><td>1 result</td><td>The in-home display results, plus &lsquo;Explore this subject&rsquo; routes into everything on the topics they share</td></tr>
           <tr><td><a href="./pages/search.html?q=xqzvw">xqzvw</a></td><td>A bare &lsquo;0 Results&rsquo;</td><td>The empty-results page, with routes onward</td></tr>
         </tbody>
       </table>
       <p class="wf-note" data-note="4"><span class="wf-note-label">Suggestions as you type</span>In any search box, try typing &lsquo;comms&rsquo;, &lsquo;ihd&rsquo;, &lsquo;charg&rsquo; or &lsquo;dcct03&rsquo;. Topics and key pages come before individual documents, and abbreviations are understood.</p>
+
+
+      <h2 class="section-title" style="margin-top:2.5rem">What the project set out to do, and where to see it</h2>
+      <p>The aims Smart DCC set for the new search, and the parts of the prototype that answer each one.</p>
+      <table class="wf-hub-table">
+        <thead><tr><th>Aim</th><th>Where to see it</th></tr></thead>
+        <tbody>
+          <tr><td>More relevant results, with the right content surfaced first</td><td>Ranking by type of content, contracts weighted down and promoted results: <a href="./pages/search.html?q=price%20control">price control</a>, <a href="./pages/search.html?q=DUIS">DUIS</a></td></tr>
+          <tr><td>Easier to find documents in the Document Centre</td><td><a href="./pages/search.html?scope=documents">Document Centre</a>: search beside the results, combinable filters, cleaner titles, format and size</td></tr>
+          <tr><td>Intuitive filtering and refinement</td><td>Filters with live counts and removable chips, in a sidebar or above the results: <a href="./pages/search.html?scope=documents&amp;topic=Charging%20and%20price%20control&amp;format=PDF">Charging PDFs</a></td></tr>
+          <tr><td>Fewer searches and clicks</td><td>Synonyms, spelling correction and suggestions as you type, so the first search works: <a href="./pages/search.html?q=comunications%20hub">comunications hub</a></td></tr>
+          <tr><td>A consistent experience across content and document searches</td><td>Every search box, including the Document Centre, Consultations and contracts, is the same search with a scope that can be removed</td></tr>
+          <tr><td>Finding a specific document</td><td>References, exact titles and text inside PDFs: <a href="./pages/search.html?q=0373">0373</a>, <a href="./pages/search.html?scope=documents&amp;q=zigbee%20channel">zigbee channel</a></td></tr>
+          <tr><td>Researching a topic, and finding related content</td><td>&lsquo;Explore this subject&rsquo; on the results page, topic filters across every type: <a href="./pages/search.html?q=in%20home%20display">in home display</a></td></tr>
+          <tr><td>Staying usable as content grows</td><td>Synonyms, ranking, promoted results and filters are configuration rather than code: <a href="./pages/search-configuration.html">How search is configured</a></td></tr>
+        </tbody>
+      </table>
 
       <h2 class="section-title" style="margin-top:2.5rem">The review&rsquo;s recommendations, and where to try them</h2>
       <p>Every recommendation in the review is built and working here.</p>
@@ -90,6 +108,7 @@
           <tr><td>All search state in the page address</td><td>Any results page: filter, then use Back</td></tr>
           <tr><td>Clearer results: type, date and a highlighted snippet</td><td><a href="./pages/search.html?q=half%20hourly%20settlement">half hourly settlement</a></td></tr>
           <tr><td>A separate contracts search</td><td><a href="./pages/search.html?scope=contracts&amp;q=communications%20hub">Contracts: communications hub</a></td></tr>
+          <tr><td>Routes from a search into related topics</td><td><a href="./pages/search.html?q=switching">switching</a></td></tr>
         </tbody>
       </table>
       <p>Also built, from ClerksWell&rsquo;s standard search capabilities: archived documents hidden unless asked for, type tabs whose counts stay visible, sorting, a browse view before anything is typed, advanced search, search behaviour held as configuration, keyboard and screen-reader support, and a choice of filter layout.</p>
