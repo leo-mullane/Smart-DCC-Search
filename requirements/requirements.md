@@ -52,7 +52,7 @@ Every requirement is tagged in the code, so `grep -rn "R14" src/` shows where it
 | R27 | Advanced search builder with live count and plain-English readout, pre-filled from current results |
 | R28 | Ranking, synonyms, references, facets, promoted results and title clean-up held in one CONFIG, shown on a configuration page |
 | R29 | Accessibility: keyboard operable, visible focus, counts announced, works at 320px |
-| R30 | Filters as a sidebar or a top bar |
+| R30 | Filters always to the left of the results; year as a range slider with per-year counts (Smart DCC feedback, Dec 2026) |
 | R31 | Filters fold into a panel on a phone |
 
 Out of scope (SoW): AI, semantic or conversational search; OCR; content and metadata remediation.

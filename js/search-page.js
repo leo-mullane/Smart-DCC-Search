@@ -32,7 +32,7 @@
 
   var state;
   var app;
-  var ui = { expanded: {}, openDrop: null, panelOpen: null };
+  var ui = { expanded: {}, panelOpen: null };
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return SD.esc(s); }
@@ -164,13 +164,13 @@
     if (state.scope) chips.push({ cls: 'scope', k: 'Searching', v: SCOPE_LABEL[state.scope] + ' only', act: 'widen' });
     SD.FACET_KEYS.forEach(function (key) {
       (state.filters[key] || []).forEach(function (v) {
-        chips.push({ k: FACET_LABEL[key], v: v, act: 'facet', key: key });
+        chips.push({ k: FACET_LABEL[key], v: key === 'year' ? v.replace('-', '–') : v, raw: v, act: 'facet', key: key });
       });
     });
     if (state.archived) chips.push({ k: 'Including', v: 'archived documents', act: 'archived' });
     var html = chips.map(function (c, i) {
       return '<button type="button" class="chip ' + (c.cls || '') + '" id="chip-' + i + '" data-action="' + c.act + '"' +
-        (c.key ? ' data-key="' + c.key + '" data-value="' + esc(c.v) + '"' : '') +
+        (c.key ? ' data-key="' + c.key + '" data-value="' + esc(c.raw || c.v) + '"' : '') +
         ' aria-label="Remove ' + esc(c.k + ': ' + c.v) + '"><span><span class="chip-k">' + esc(c.k) + ':</span> ' + esc(c.v) +
         '</span><span class="x" aria-hidden="true">&times;</span></button>';
     }).join('');
@@ -192,12 +192,8 @@
     $('sr-sort').value = state.sort;
     $('sr-archived').checked = state.archived;
     $('sr-archived-wrap').hidden = !!state.type && state.type !== 'documents';
-    document.querySelectorAll('#sr-layout button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-layout') === state.layout));
-    });
-    $('sr-body').className = 'sr-body layout-' + state.layout;
     var ap = SD.toParams(state);
-    delete ap.page; delete ap.layout; delete ap.sort; delete ap.raw;
+    delete ap.page; delete ap.sort; delete ap.raw;
     $('sr-advanced').setAttribute('href', SD.pageUrl('advanced-search.html', ap));
   }
 
@@ -220,7 +216,8 @@
   }
 
   /* --- Facets --------------------------------------------- */
-  function facetGroup(key, values, inDrop) {
+  function facetGroup(key, values) {
+    var inDrop = false;
     var selected = state.filters[key] || [];
     var visible = values.filter(function (v) { return v.count > 0 || selected.indexOf(v.value) >= 0; });
     if (!visible.length) return '';
@@ -250,31 +247,56 @@
     return html + '</fieldset>';
   }
 
+  /* Filters always sit to the left of the results, as Smart DCC preferred
+     (December 2026). On a phone they fold into a panel above the results. */
   function renderFacets(r) {
     var keys = (C.facetsFor[state.type || ''] || []).filter(function (k) { return !(k === 'status' && state.type === 'consultations'); });
     var aside = $('sr-facets');
-    var bar = $('sr-facetbar');
-    if (state.layout === 'topbar') {
-      aside.hidden = true;
-      aside.innerHTML = '';
-      bar.hidden = false;
-      bar.innerHTML = keys.map(function (k) {
-        var g = facetGroup(k, r.facets[k], true);
-        if (!g) return '';
-        var n = (state.filters[k] || []).length;
-        return '<details class="facet-drop" data-drop="' + k + '"' + (ui.openDrop === k ? ' open' : '') + '><summary>' +
-          esc(FACET_LABEL[k]) + (n ? ' (' + n + ')' : '') + '</summary><div class="facet-pop">' + g + '</div></details>';
-      }).join('') || '<p class="wf-meta">No filters apply to these results.</p>';
-    } else {
-      bar.hidden = true;
-      bar.innerHTML = '';
-      aside.hidden = false;
-      var groups = keys.map(function (k) { return facetGroup(k, r.facets[k], false); }).join('');
-      var mobile = window.matchMedia('(max-width: 768px)').matches;
-      var open = ui.panelOpen !== null ? ui.panelOpen : (!mobile || hasFilters(state));
-      aside.innerHTML = '<details class="facet-panel" id="facet-panel"' + (open ? ' open' : '') + '><summary>Filter results</summary>' +
-        (groups || '<p class="wf-meta">No filters apply to these results.</p>') + '</details>';
+    var groups = keys.map(function (k) { return k === 'year' ? yearGroup(r.facets.year) : facetGroup(k, r.facets[k]); }).join('');
+    var mobile = window.matchMedia('(max-width: 768px)').matches;
+    var open = ui.panelOpen !== null ? ui.panelOpen : (!mobile || hasFilters(state));
+    aside.innerHTML = '<details class="facet-panel" id="facet-panel"' + (open ? ' open' : '') + '><summary>Filter results</summary>' +
+      (groups || '<p class="wf-meta">No filters apply to these results.</p>') + '</details>';
+  }
+
+  /* Year as a range slider with two handles, replacing the year checkboxes
+     (Smart DCC feedback, December 2026). The bars show how many results
+     fall in each year, with every other filter applied (R14). */
+  function yearGroup(values) {
+    var counts = {};
+    values.forEach(function (v) { counts[v.value] = v.count; });
+    var years = values.filter(function (v) { return v.count > 0; }).map(function (v) { return parseInt(v.value, 10); });
+    var sel = (state.filters.year || [])[0];
+    var range = sel ? SD.yearRange(sel) : null;
+    if (range) years.push(range[0], range[1]);
+    if (!years.length) return '';
+    var min = Math.min.apply(null, years);
+    var max = Math.max.apply(null, years);
+    if (min === max && !range) return '';
+    var from = range ? range[0] : min;
+    var to = range ? range[1] : max;
+    var maxCount = 1;
+    for (var y = min; y <= max; y++) maxCount = Math.max(maxCount, counts[y] || 0);
+    var bars = '';
+    var inRange = 0;
+    for (y = min; y <= max; y++) {
+      var n = counts[y] || 0;
+      var on = y >= from && y <= to;
+      if (on) inRange += n;
+      bars += '<span class="yr-bar' + (on ? ' on' : '') + '" style="height:' + Math.max(2, Math.round(n / maxCount * 40)) + 'px" title="' + y + ': ' + n + '"></span>';
     }
+    var pct = function (v) { return max === min ? 0 : ((v - min) / (max - min) * 100); };
+    return '<fieldset class="facet year-facet" data-facet="year" data-min="' + min + '" data-max="' + max + '"><legend>Year</legend>' +
+      '<p class="yr-readout" id="yr-readout" aria-live="polite"><strong>' + from + (to !== from ? ' &ndash; ' + to : '') + '</strong> <span class="n">' + plural(inRange, 'result') + '</span></p>' +
+      '<div class="yr-bars" aria-hidden="true">' + bars + '</div>' +
+      '<div class="yr-slider" style="--from:' + pct(from) + '%;--to:' + pct(to) + '%">' +
+      '<label class="visually-hidden" for="yr-from">From year</label>' +
+      '<input type="range" id="yr-from" data-yr="from" min="' + min + '" max="' + max + '" step="1" value="' + from + '">' +
+      '<label class="visually-hidden" for="yr-to">To year</label>' +
+      '<input type="range" id="yr-to" data-yr="to" min="' + min + '" max="' + max + '" step="1" value="' + to + '">' +
+      '</div><div class="yr-ends wf-meta"><span>' + min + '</span><span>' + max + '</span></div>' +
+      (range ? '<button type="button" class="btn-link" id="yr-reset" data-action="year-reset">All years</button>' : '') +
+      '</fieldset>';
   }
 
   /* --- Results --------------------------------------- */
@@ -460,9 +482,9 @@
         update(function (s) { s.type = ''; s.scope = ''; s.page = 1; });
       } else if (t.id === 'sr-copy') {
         copyLink();
-      } else if (t.hasAttribute('data-layout')) {
-        var layout = t.getAttribute('data-layout');
-        update(function (s) { s.layout = layout; });
+      } else if (act === 'year-reset') {
+        update(function (s) { s.filters.year = []; s.page = 1; });
+        var fr = $('yr-from'); if (fr) fr.focus();
       }
     });
 
@@ -470,13 +492,18 @@
       var t = e.target;
       if (t.matches('input[type="checkbox"][data-key]')) {
         var k = t.getAttribute('data-key');
-        var drop = t.closest('[data-drop]');
-        ui.openDrop = drop ? drop.getAttribute('data-drop') : null;
         update(function (s) {
           var cur = s.filters[k] || [];
           s.filters[k] = t.checked ? cur.concat([t.value]) : cur.filter(function (x) { return x !== t.value; });
           s.page = 1;
         });
+      } else if (t.hasAttribute('data-yr')) {
+        var g = t.closest('.year-facet');
+        var lo = parseInt($('yr-from').value, 10);
+        var hi = parseInt($('yr-to').value, 10);
+        if (lo > hi) { var tmp = lo; lo = hi; hi = tmp; }
+        var full = lo === parseInt(g.getAttribute('data-min'), 10) && hi === parseInt(g.getAttribute('data-max'), 10);
+        update(function (s) { s.filters.year = full ? [] : [lo === hi ? String(lo) : lo + '-' + hi]; s.page = 1; });
       } else if (t.id === 'sr-sort') {
         update(function (s) { s.sort = t.value; s.page = 1; });
       } else if (t.id === 'sr-archived') {
@@ -484,9 +511,29 @@
       }
     });
 
-    /* Filter within a long facet: hides options client-side, no re-render. */
+    /* Filter within a long facet: hides options client-side, no re-render.
+       The year slider updates its readout while dragging and applies on
+       release. */
     app.addEventListener('input', function (e) {
       var t = e.target;
+      if (t.hasAttribute('data-yr')) {
+        var f = $('yr-from'), to = $('yr-to');
+        if (parseInt(f.value, 10) > parseInt(to.value, 10)) {
+          if (t === f) f.value = to.value; else to.value = f.value;
+        }
+        var g = t.closest('.year-facet');
+        var mn = parseInt(g.getAttribute('data-min'), 10), mx = parseInt(g.getAttribute('data-max'), 10);
+        var pc = function (v) { return mx === mn ? 0 : (v - mn) / (mx - mn) * 100; };
+        var sl = g.querySelector('.yr-slider');
+        sl.style.setProperty('--from', pc(+f.value) + '%');
+        sl.style.setProperty('--to', pc(+to.value) + '%');
+        g.querySelectorAll('.yr-bar').forEach(function (bar, i) {
+          var y = mn + i;
+          bar.classList.toggle('on', y >= +f.value && y <= +to.value);
+        });
+        $('yr-readout').querySelector('strong').innerHTML = f.value + (f.value !== to.value ? ' &ndash; ' + to.value : '');
+        return;
+      }
       if (!t.hasAttribute('data-facet-filter')) return;
       var group = t.closest('.facet');
       var nq = SD.norm(t.value);
@@ -497,28 +544,8 @@
     });
 
     app.addEventListener('toggle', function (e) {
-      var d = e.target;
-      if (d.matches && d.matches('.facet-drop')) {
-        if (d.open) {
-          ui.openDrop = d.getAttribute('data-drop');
-          app.querySelectorAll('.facet-drop[open]').forEach(function (o) { if (o !== d) o.open = false; });
-        } else if (ui.openDrop === d.getAttribute('data-drop')) ui.openDrop = null;
-      } else if (d.id === 'facet-panel') {
-        ui.panelOpen = d.open;
-      }
+      if (e.target.id === 'facet-panel') ui.panelOpen = e.target.open;
     }, true);
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape') return;
-      var open = app.querySelector('.facet-drop[open]');
-      if (open) { open.open = false; ui.openDrop = null; open.querySelector('summary').focus(); }
-    });
-    document.addEventListener('click', function (e) {
-      if (!e.target.closest('.facet-drop')) {
-        app.querySelectorAll('.facet-drop[open]').forEach(function (o) { o.open = false; });
-        ui.openDrop = null;
-      }
-    });
 
     window.addEventListener('popstate', function () {
       state = SD.readState();

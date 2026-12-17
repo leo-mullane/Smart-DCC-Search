@@ -187,7 +187,7 @@
         <p class="wf-note" data-note="2"><span class="wf-note-label">Ranking</span>Key service and information pages rank first, then other pages, consultations, news and documents. Redacted contracts rank last unless the search is plainly for a contract: a reference, a supplier name or a word such as &lsquo;contract&rsquo;. <a href="../pages/search-configuration.html">See the weights</a>.</p>
         <p class="wf-note" data-note="3"><span class="wf-note-label">Language</span>Abbreviations and full forms find each other (&lsquo;comms hub&rsquo;, &lsquo;IHD&rsquo;, &lsquo;DSP&rsquo;), small typos are corrected, and &lsquo;smets&rsquo; finds SMETS1 and SMETS2. The page always says what it did.</p>
         <p class="wf-note" data-note="4"><span class="wf-note-label">Shareable</span>The search, tab, filters, sort, page and archive setting are all in the address bar. Copy it, bookmark it or send it, and it opens this exact view.</p>
-        <p class="wf-note" data-note="5"><span class="wf-note-label">Filters</span>Filters combine, and every count updates as you choose. A filter left with one option disappears. Switch between a sidebar and a bar above the results; on a phone they fold into a &lsquo;Filter results&rsquo; panel.</p>
+        <p class="wf-note" data-note="5"><span class="wf-note-label">Filters</span>Filters sit to the left of the results and combine, with every count updating as you choose. Year is a slider: drag either end to set a range, and the bars show how many results fall in each year. A filter left with one option disappears. On a phone the filters fold into a &lsquo;Filter results&rsquo; panel.</p>
         <p class="wf-note" data-note="6"><span class="wf-note-label">Explore</span>For someone researching a subject rather than looking for one document, &lsquo;Explore this subject&rsquo; lists the topics the top results share. Each opens everything on that topic, across pages, documents, consultations and news, with the consultations one click away.</p>
         <p class="wf-note query" data-note="7"><span class="wf-note-label">Question</span>Audience, and some Topic values, would need new tagging. They are shown working so Smart DCC can judge whether they are worth it. Year, Format and Regulatory year come from information the site already holds.</p>
       </div>
@@ -222,7 +222,7 @@
         <!-- Applied filters as removable chips (R14) -->
         <div id="sr-chips" class="chips" aria-label="Applied filters"></div>
 
-        <!-- Count, sort, archive, layout and share (R17, R21, R25, R30) -->
+        <!-- Count, sort, archive and share (R17, R21, R25) -->
         <div class="sr-toolbar">
           <p id="sr-count" class="sr-count" aria-live="polite" tabindex="-1"></p>
           <div>
@@ -236,10 +236,6 @@
             </select>
           </div>
           <label class="check" id="sr-archived-wrap"><input type="checkbox" id="sr-archived"> Include archived documents</label>
-          <div id="sr-layout" class="layout-switch" role="group" aria-label="Filter layout">
-            <button type="button" class="btn btn-secondary btn-small" data-layout="sidebar" aria-pressed="true">Filters at side</button>
-            <button type="button" class="btn btn-secondary btn-small" data-layout="topbar" aria-pressed="false">Filters on top</button>
-          </div>
           <button type="button" class="btn btn-secondary btn-small" id="sr-copy">Copy link to this search</button>
           <a class="btn-link" id="sr-advanced" href="../pages/advanced-search.html">Refine in advanced search</a>
         </div>
@@ -249,7 +245,6 @@
           <!-- Filters with live counts (R14) -->
           <aside id="sr-facets" class="sr-facets" aria-label="Refine results"></aside>
           <div>
-            <div id="sr-facetbar" class="facet-bar" hidden></div>
             <!-- Explore this subject: topics shared by the top results (R32) -->
             <nav id="sr-related" class="sr-related" aria-label="Explore this subject" hidden></nav>
             <!-- Results: type, date, format and size, matched text highlighted (R15, R16, R19, R22) -->

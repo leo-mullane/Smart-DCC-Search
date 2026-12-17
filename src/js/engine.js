@@ -325,7 +325,6 @@
       scope: SCOPES.indexOf(scope) >= 0 ? scope : '',
       sort: p.get('sort') || 'relevance',
       page: parseInt(p.get('page'), 10) || 1,
-      layout: p.get('layout') === 'topbar' ? 'topbar' : 'sidebar',
       archived: p.get('archived') === '1',
       raw: p.get('raw') === '1',
       filters: {}
@@ -350,7 +349,6 @@
     if (state.archived) p.archived = '1';
     if (state.sort && state.sort !== 'relevance') p.sort = state.sort;
     if (state.page > 1) p.page = String(state.page);
-    if (state.layout === 'topbar') p.layout = 'topbar';
     if (state.raw) p.raw = '1';
     return p;
   }
@@ -378,6 +376,14 @@
     return { hits: hits, synHits: synHits, concepts: concepts, ref: ref, intent: intent };
   }
 
+  function yearRange(v) {
+    var m = String(v).match(/^(\d{4})(?:-(\d{4}))?$/);
+    if (!m) return [0, 9999];
+    var a = parseInt(m[1], 10);
+    var b = m[2] ? parseInt(m[2], 10) : a;
+    return a <= b ? [a, b] : [b, a];
+  }
+
   function passes(doc, filters, exceptKey) {
     for (var i = 0; i < FACET_KEYS.length; i++) {
       var k = FACET_KEYS[i];
@@ -385,6 +391,12 @@
       var want = filters[k];
       if (!want || !want.length) continue;
       var vals = doc.facets[k] || [];
+      if (k === 'year') {
+        /* Year is a range from the slider, e.g. "2019-2026" (R14). */
+        var y = parseInt(vals[0], 10);
+        if (!want.some(function (w) { var r = yearRange(w); return y >= r[0] && y <= r[1]; })) return false;
+        continue;
+      }
       if (!want.some(function (w) { return vals.indexOf(w) >= 0; })) return false;
     }
     return true;
@@ -621,6 +633,6 @@
     cleanTitle: cleanTitle, docs: docs, byId: byId, SYN: SYN,
     readState: readState, toParams: toParams, search: search,
     highlight: highlight, snippet: snippet, suggest: suggest, passes: passes,
-    FACET_KEYS: FACET_KEYS
+    FACET_KEYS: FACET_KEYS, yearRange: yearRange
   };
 })();
